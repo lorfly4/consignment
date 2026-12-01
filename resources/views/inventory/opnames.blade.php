@@ -1,0 +1,11 @@
+@extends('layouts.app')
+@section('title', 'Stock opname')
+@section('crumb', 'Stock opname')
+@section('content')
+<div class="page-heading"><div><div class="eyebrow">REKONSILIASI PERSEDIAAN</div><h1>Stock opname</h1><p>Catat hasil hitung fisik. Selisih baru mengubah stok setelah disetujui.</p></div><a class="button button-primary" href="{{ route('opnames.create') }}">＋ Buat opname</a></div>
+<div class="info-banner"><span>i</span><div><b>Hitung offline, sinkron saat online</b><p>Hasil hitung bisa disimpan di perangkat ketika jaringan terputus. Sinkronisasi membuat dokumen menunggu approval; stok tidak berubah sebelum disetujui.</p></div></div>
+<section class="panel list-panel"><div class="list-toolbar"><div class="toolbar-count">{{ $opnames->total() }} dokumen opname</div></div><div class="table-wrap"><table><thead><tr><th>NO. OPNAME</th><th>TANGGAL HITUNG</th><th>ITEM</th><th>TOTAL SELISIH</th><th>STATUS</th><th>AKSI</th></tr></thead><tbody>
+@forelse($opnames as $opname)<tr><td><b class="doc-number">{{ $opname->document_no }}</b><small class="cell-sub">{{ $opname->created_at->format('d M Y H:i') }}</small></td><td>{{ $opname->counted_on->format('d M Y') }}</td><td>{{ $opname->items->count() }} barang</td><td><b class="{{ $opname->items->sum('variance')===0?'muted':($opname->items->sum('variance')>0?'text-positive':'text-negative') }}">{{ $opname->items->sum('variance')>0?'+':'' }}{{ $opname->items->sum('variance') }} unit</b></td><td><span class="status {{ $opname->status==='approved'?'status-green':'status-amber' }}"><i></i>{{ $opname->status==='approved'?'Disetujui':'Menunggu' }}</span></td><td>@if($opname->status==='pending' && in_array(auth()->user()->role,['admin','manager']))<form method="POST" action="{{ route('opnames.approve',$opname) }}" data-confirm="Setujui hasil opname? Seluruh selisih akan dicatat dalam ledger stok.">@csrf<button class="button button-small button-outline">Setujui</button></form>@else<span class="muted">—</span>@endif</td></tr>
+@empty<tr><td colspan="6"><div class="empty-state"><span>▣</span><b>Belum ada stock opname</b><p>Mulai hitung stok fisik untuk mencocokkan saldo sistem.</p><a class="button button-primary" href="{{ route('opnames.create') }}">Buat stock opname</a></div></td></tr>@endforelse
+</tbody></table></div><div class="pagination-wrap">{{ $opnames->links() }}</div></section>
+@endsection

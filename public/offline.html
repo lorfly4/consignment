@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123f35">
+  <link rel="icon" href="/images/titipin-mark.svg">
+  <link rel="stylesheet" href="/css/app.css">
+  <title>Mode offline · Titipin</title>
+</head>
+<body class="offline-page" data-offline-page>
+  <header class="offline-header"><a class="brand" href="/"><img src="/images/titipin-mark.svg" width="42" height="42" alt=""><span class="brand-copy"><strong>titipin</strong><small>CONSIGNMENT OS</small></span></a><span class="connection-pill connection-offline"><span class="connection-dot"></span>Mode offline</span></header>
+  <main class="offline-main">
+    <div class="offline-intro"><div class="offline-icon">⌁</div><div class="eyebrow">KONEKSI TERPUTUS</div><h1>Tetap bisa bekerja.</h1><p>Transaksi yang kamu simpan akan masuk antrean dan dikirim saat koneksi kembali.</p><div class="offline-queue-summary" data-queue-summary>Memeriksa antrean…</div></div>
+    <div class="offline-tabs"><button type="button" class="offline-tab active" data-offline-tab="sale">Penjualan</button><button type="button" class="offline-tab" data-offline-tab="opname">Stock opname</button></div>
+    <section class="offline-card" data-offline-panel="sale"><div class="offline-card-head"><div><h2>Catat penjualan</h2><p>Hanya transaksi penjualan aman yang dapat diantrekan.</p></div><span class="offline-safe">◉ Tersimpan di perangkat</span></div>
+      <form data-queue-form="sale">
+        <label>Lokasi<select name="location_id" required data-ref-locations><option value="">Pilih lokasi</option></select></label>
+        <div class="barcode-tools"><input type="text" data-offline-barcode-input placeholder="Scan atau ketik barcode barang"><button class="button button-soft button-small" type="button" data-scan-barcode>▣ Scan kamera</button></div>
+        <label>Barang<select name="product_id" required data-ref-products><option value="">Pilih barang</option></select></label>
+        <div class="offline-form-row"><label>Jumlah<input name="quantity" type="number" min="1" value="1" required></label><label>Waktu transaksi<input name="sold_at" type="datetime-local" required></label></div>
+        <div class="offline-selected-product" data-offline-price></div>
+        <button class="button button-primary button-wide" type="submit">Simpan ke antrean <span>→</span></button>
+      </form>
+    </section>
+    <section class="offline-card hidden" data-offline-panel="opname"><div class="offline-card-head"><div><h2>Catat stock opname</h2><p>Selisih akan menunggu approval; saldo stok tidak berubah saat offline.</p></div><span class="offline-safe">◉ Tersimpan di perangkat</span></div>
+      <form data-queue-form="opname">
+        <label>Lokasi<select name="location_id" required data-ref-locations><option value="">Pilih lokasi</option></select></label>
+        <label>Barang<select name="product_id" required data-ref-products><option value="">Pilih barang</option></select></label>
+        <div class="offline-form-row"><label>Stok sistem<input name="system_quantity" type="number" min="0" readonly required></label><label>Hasil hitung<input name="counted_quantity" type="number" min="0" required></label></div>
+        <label>Tanggal hitung<input name="counted_on" type="date" required></label>
+        <label>Catatan / alasan<textarea name="reason" minlength="4" rows="2" required placeholder="Jelaskan konteks penghitungan"></textarea></label>
+        <button class="button button-primary button-wide" type="submit">Simpan ke antrean <span>→</span></button>
+      </form>
+    </section>
+    <section class="offline-card queue-card"><div class="offline-card-head"><div><h2>Antrean sinkronisasi</h2><p>Nomor dokumen resmi dibuat server setelah tersinkron.</p></div><button class="button button-soft button-small" type="button" data-sync-now>Coba sinkron</button></div><div data-queue-list class="queue-list"><div class="empty-state compact">Belum ada transaksi offline.</div></div></section>
+    <p class="offline-security">Data referensi dibaca dari cache lokal yang dibersihkan saat kamu keluar dari akun. Jangan gunakan perangkat bersama tanpa logout.</p>
+  </main>
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div><script src="/js/app.js" defer></script>
+</body>
+</html>

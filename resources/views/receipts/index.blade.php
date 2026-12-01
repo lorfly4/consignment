@@ -1,0 +1,11 @@
+@extends('layouts.app')
+@section('title', 'Penerimaan')
+@section('crumb', 'Penerimaan')
+@section('content')
+<div class="page-heading"><div><div class="eyebrow">TRANSAKSI BARANG MASUK</div><h1>Penerimaan barang</h1><p>Setiap barang masuk harus diperiksa dan disetujui sebelum menambah stok.</p></div><a class="button button-primary" href="{{ route('receipts.create') }}">＋ Buat penerimaan</a></div>
+<div class="info-banner"><span>i</span><div><b>Approval menjaga akurasi stok</b><p>Dokumen berstatus menunggu belum mengubah saldo persediaan. Stok barang berkondisi baik bertambah setelah disetujui.</p></div></div>
+<section class="panel list-panel"><div class="list-toolbar"><div class="filter-tabs"><span class="filter-active">Semua</span><span>Menunggu</span><span>Disetujui</span></div><div class="toolbar-count">{{ $receipts->total() }} dokumen</div></div><div class="table-wrap"><table><thead><tr><th>NO. PENERIMAAN</th><th>SUPPLIER</th><th>LOKASI</th><th>TANGGAL</th><th>ITEM</th><th>STATUS</th><th>AKSI</th></tr></thead><tbody>
+@forelse($receipts as $receipt)<tr><td><b class="doc-number">{{ $receipt->document_no }}</b></td><td><b>{{ $receipt->supplier->name }}</b></td><td>{{ $receipt->location->name }}</td><td>{{ $receipt->received_on->format('d M Y') }}</td><td>{{ $receipt->items->count() }} jenis</td><td><span class="status {{ $receipt->status==='approved'?'status-green':'status-amber' }}"><i></i>{{ $receipt->status==='approved'?'Disetujui':'Menunggu' }}</span></td><td>@if($receipt->status==='pending' && in_array(auth()->user()->role,['admin','manager']))<form method="POST" action="{{ route('receipts.approve',$receipt) }}" data-confirm="Setujui penerimaan ini? Stok barang baik akan bertambah.">@csrf<button class="button button-small button-outline" type="submit">Setujui</button></form>@else<span class="muted">—</span>@endif</td></tr>
+@empty<tr><td colspan="7"><div class="empty-state"><span>⇩</span><b>Belum ada penerimaan barang</b><p>Catat barang titipan masuk untuk memulai.</p><a class="button button-primary" href="{{ route('receipts.create') }}">Buat dokumen penerimaan</a></div></td></tr>@endforelse
+</tbody></table></div><div class="pagination-wrap">{{ $receipts->links() }}</div></section>
+@endsection

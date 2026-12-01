@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Titipin</title>
+  <rect width="64" height="64" rx="19" fill="#d9f36a"/>
+  <path d="M17 25.5 32 17l15 8.5v17L32 51l-15-8.5v-17Z" fill="#123f35"/>
+  <path d="M17.5 25.8 32 34l14.5-8.2M32 34v16.5" fill="none" stroke="#d9f36a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8"/>
+  <path d="m27.2 32.7 3.2 3.1 6.7-7.1" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.3"/>
+</svg>

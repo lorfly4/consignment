@@ -1,0 +1,11 @@
+@extends('layouts.app')
+@section('title', 'Retur')
+@section('crumb', 'Retur')
+@section('content')
+<div class="page-heading"><div><div class="eyebrow">RETUR BARANG</div><h1>Retur</h1><p>Kelola barang kembali dari pelanggan atau dikembalikan ke supplier.</p></div><a class="button button-primary" href="{{ route('returns.create') }}">＋ Catat retur</a></div>
+<div class="info-banner"><span>i</span><div><b>Alasan retur wajib dicatat</b><p>Retur baru mengubah stok setelah disetujui. Barang rusak tidak menambah stok tersedia.</p></div></div>
+<section class="panel list-panel"><div class="list-toolbar"><div class="filter-tabs"><span class="filter-active">Semua retur</span><span>Menunggu persetujuan</span></div><div class="toolbar-count">{{ $returns->total() }} dokumen</div></div><div class="table-wrap"><table><thead><tr><th>NO. RETUR</th><th>JENIS</th><th>SUPPLIER</th><th>BARANG</th><th>NILAI</th><th>ALASAN</th><th>STATUS</th><th>AKSI</th></tr></thead><tbody>
+@forelse($returns as $return)<tr><td><b class="doc-number">{{ $return->document_no }}</b><small class="cell-sub">{{ $return->created_at->format('d M Y') }}</small></td><td>{{ $return->type==='customer_to_store'?'Pelanggan → toko':'Toko → supplier' }}</td><td>{{ $return->supplier->name }}</td><td>{{ $return->items->sum('quantity') }} unit</td><td>Rp {{ number_format($return->total_amount,0,',','.') }}</td><td class="truncate-cell">{{ $return->reason }}</td><td><span class="status {{ $return->status==='approved'?'status-green':'status-amber' }}"><i></i>{{ $return->status==='approved'?'Disetujui':'Menunggu' }}</span></td><td>@if($return->status==='pending' && in_array(auth()->user()->role,['admin','manager']))<form method="POST" action="{{ route('returns.approve',$return) }}" data-confirm="Setujui dokumen retur ini? Perubahan stok akan dicatat.">@csrf<button class="button button-small button-outline">Setujui</button></form>@else<span class="muted">—</span>@endif</td></tr>
+@empty<tr><td colspan="8"><div class="empty-state"><span>↶</span><b>Belum ada dokumen retur</b><p>Retur akan tercatat untuk transparansi stok dan settlement.</p><a class="button button-primary" href="{{ route('returns.create') }}">Catat retur</a></div></td></tr>@endforelse
+</tbody></table></div><div class="pagination-wrap">{{ $returns->links() }}</div></section>
+@endsection

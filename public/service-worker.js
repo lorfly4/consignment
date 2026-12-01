@@ -1,4 +1,4 @@
-const CACHE_NAME = 'titipin-shell-v2';
+const CACHE_NAME = 'titipin-shell-v4';
 const APP_SHELL = [
     '/offline.html',
     '/css/app.css',
